@@ -306,7 +306,7 @@
           html += `
             <div class="carte">
               <h3>${echapperHtml(data.origine || "?")} → ${echapperHtml(data.destination || "?")}</h3>
-              ${lignesAffichees.map((l) => `<p class="detail">${l}</p>`).join("")}
+              ${lignesAffichees.length ? lignesAffichees.map((l) => `<p class="detail">${l}</p>`).join("") : `<p class="detail">Aucune traversee disponible actuellement sur cette ligne</p>`}
               ${texteMaj ? `<p class="detail" style="opacity:0.6;">${texteMaj}</p>` : ""}
             </div>
           `;
