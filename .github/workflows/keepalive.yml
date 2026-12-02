@@ -1,0 +1,33 @@
+name: Keepalive (anti-desactivation GitHub)
+
+# GitHub desactive les workflows planifies (dont la Sentinelle) d'un depot
+# sans commit depuis 60 jours. Ce workflow fait un commit technique le 1er
+# de chaque mois dans .github/keepalive.txt : aucun effet sur le site
+# (deploy.yml ignore .github/**).
+on:
+  schedule:
+    - cron: "17 3 1 * *"
+  workflow_dispatch:
+
+# Meme groupe que deploy.yml et sentinelle.yml : ce workflow pousse aussi
+# sur main, il ne doit jamais tourner en parallele d'une restauration.
+concurrency:
+  group: deploiement-restauration-dzdiaspora-site
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Commit technique mensuel
+        run: |
+          date -u +"%Y-%m-%dT%H:%M:%SZ" > .github/keepalive.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/keepalive.txt
+          git commit -m "chore: keepalive mensuel (evite la desactivation des workflows planifies)"
+          git push
