@@ -3,7 +3,8 @@
     "lint": "eslint \"*.html\" \"*.js\"",
     "lint:html": "html-validate \"*.html\"",
     "lint:doublons": "node scripts/check-liens-dupliques.js *.html",
-    "lint:admin": "node scripts/check-pages-admin.js admin-*.html"
+    "lint:admin": "node scripts/check-pages-admin.js admin-*.html",
+    "lint:maillage": "node scripts/check-maillage.js *.html"
   },
   "dependencies": {
     "docx": "^9.7.1"
