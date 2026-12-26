@@ -33,3 +33,6 @@ jobs:
 
       - name: Pages admin protegees (verrou PIN)
         run: npm run lint:admin
+
+      - name: Maillage interne (pages du sitemap non orphelines, pas de noindex)
+        run: npm run lint:maillage
